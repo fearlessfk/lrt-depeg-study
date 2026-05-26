@@ -1,0 +1,19 @@
+event_id,date_start,date_recovery,duration_hours,lrt_token,protocol,trigger_type,max_depeg_pct,tvl_at_event,btc_iv_change,eth_iv_change,pendle_apr_jump,primary_source_url,signal_ids,short_summary
+E001,2024-05-01 00:00,2024-05-10 00:00,216,ezETH,Renzo,airdrop_dump,-2.14,$3.1B,+4.1%,+3.3%,,https://www.theblock.co/post/290709/renzos-ezeth-depegs-18-3-following-rez-tokenomics-announcement-on-binance,S2 S3 S5 S6,Renzo REZ 空投上线引发抛压，ezETH 持续 ~10 天偏离
+E002,2024-08-05 06:00,2024-08-05 18:00,12,weETH,EtherFi,macro_shock,-1.8,$5.3B,+16.1%,+19.2%,,https://governance.ether.fi/t/chaos-labs-recent-market-volatility-post-mortum/2054/1,S2 S4 S6 S7,8/5 黑色星期一，日元套利平仓引 LRT 全面承压
+E003,2024-08-05 06:00,2024-08-05 18:00,12,ezETH,Renzo,macro_shock,-2.0,$1.5B,+16.1%,+19.2%,,https://governance.ether.fi/t/chaos-labs-recent-market-volatility-post-mortum/2054/1,S2 S4 S6 S7,8/5 崩盘中 ezETH 跟随脱锚，日内偏离 ~2%
+E004,2024-08-05 06:00,2024-08-05 18:00,12,rswETH,Swell,macro_shock,-2.3,$364M,+16.1%,+19.2%,,https://governance.ether.fi/t/chaos-labs-recent-market-volatility-post-mortum/2054/1,S2 S4 S7,8/5 崩盘中 rswETH 跟随偏离 ~2.3%
+E005,2025-01-24 00:00,2025-01-26 00:00,48,pufETH,Puffer,unknown,-2.57,$274M,+0.8%,+1.9%,,https://www.coingecko.com/en/coins/pufeth,S2,pufETH 偏离 7d MA 约 2.57%
+E006,2025-02-05 00:00,2025-02-06 00:00,24,weETH,EtherFi,unknown,-1.56,$7.1B,+2.2%,+3.6%,,https://www.coingecko.com/en/coins/wrapped-eeth/eth,S2,weETH 短期偏离 1.56%
+E007,2025-02-19 00:00,2025-02-22 00:00,72,pufETH,Puffer,liquidity_crisis,-5.0,$193M,+4.5%,+7.6%,,https://followin.io/en/feed/8196153,S1 S2,Puffer Curve 池失衡，pufETH 脱锚 5%
+E008,2025-03-11 00:00,2025-03-12 00:00,24,rswETH,Swell,liquidity_crisis,-2.68,$85M,+5.4%,+5.6%,,https://www.coingecko.com/en/coins/restaked-swell-eth/eth,S2 S5,rswETH 脉冲偏离 2.68%，快速恢复
+E009,2025-05-09 00:00,2025-05-11 00:00,48,rswETH,Swell,liquidity_crisis,-9.86,$89M,+1.8%,+10.6%,,https://www.coingecko.com/en/coins/restaked-swell-eth/eth,S2 S5 S6,rswETH 单日暴跌至 0.920 ETH（-9.86%）
+E010,2025-06-12 00:00,2025-06-13 00:00,24,rswETH,Swell,liquidity_crisis,-5.44,$104M,+4.3%,+8.9%,,https://www.coingecko.com/en/coins/restaked-swell-eth/eth,S2 S5 S6,rswETH 二次脱锚 -5.44%
+E011,2025-07-09 00:00,2025-07-15 00:00,144,rswETH,Swell,liquidity_crisis,-12.84,$94M,+3.0%,+3.1%,,https://www.coingecko.com/en/coins/restaked-swell-eth/eth,S2 S5 S6,rswETH 最严重脱锚至 0.864 ETH，持续近一周
+E012,2025-08-05 00:00,2025-08-08 00:00,72,rswETH,Swell,liquidity_crisis,-5.29,$126M,+2.8%,+7.1%,,https://www.coingecko.com/en/coins/restaked-swell-eth/eth,S2 S5,rswETH 市场波动中再度脱锚 -5.29%
+E013,2025-10-14 00:00,2025-10-16 00:00,48,rswETH,Swell,liquidity_crisis,-7.44,$88M,+2.3%,+5.5%,,https://www.coingecko.com/en/coins/restaked-swell-eth/eth,S2 S5,rswETH 再度下跌至 0.956 ETH（-7.44%）
+E014,2026-04-19 12:00,2026-04-28 00:00,204,rsETH,KelpDAO,security_incident,-16.24,$1.6B,+3.4%,+5.2%,,https://www.coindesk.com/tech/2026/04/19/2026-s-biggest-crypto-exploit-kelp-dao-hit-for-usd292-million-with-wrapped-ether-stranded-across-20-chains,S2 S3 S4 S6 S7,KelpDAO $292M 桥被黑，rsETH 暴跌至 0.851 ETH
+E015,2024-05-01 00:00,2024-05-10 00:00,216,weETH,EtherFi,contagion,-3.0,$3.8B,+4.1%,+3.3%,,https://www.coingecko.com/en/coins/wrapped-eeth/eth,S2,ezETH 脱锚期间 weETH 相对 ETH 比率也显著下降
+E016,2025-02-22 00:00,2025-02-25 00:00,72,mETH,Mantle,oracle_fail,,$1.2B,+4.7%,+10.4%,,https://www.chaincatcher.com/zh-tw/article/2168952,S5,Bybit 安全事件后 mETH 暂停 cmETH 提现
+E017,2024-04-24 15:00,2024-04-24 21:00,6,ezETH,Renzo,airdrop_dump,-77.6,$3.2B,+4.7%,+4.8%,,https://www.dlnews.com/articles/defi/renzos-ezeth-loses-ether-peg-drops-79-in-under-one-hour/,S2 S4 S5,Renzo S1 空投结束引发 Uniswap 闪崩，ezETH 跌至 $700（-77.6%）
+E018,2025-02-26 00:00,2025-02-27 00:00,24,rsETH,KelpDAO,unknown,-2.84,$1.4B,+6.1%,+8.3%,,https://www.coingecko.com/en/coins/kelp-dao-restaked-eth/eth,S2,rsETH 短期偏离 7d MA 约 2.84%

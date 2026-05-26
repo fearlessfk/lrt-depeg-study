@@ -1,0 +1,19 @@
+[project]
+name = "fixed-income-research"
+version = "0.1.0"
+description = "Automated research modules for fixed-income strategy analysis"
+requires-python = ">=3.10"
+dependencies = [
+    "fixed-income-shared>=0.1.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fixed_income_research*"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

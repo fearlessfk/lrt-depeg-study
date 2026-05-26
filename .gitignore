@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDE / Claude
+.claude/
+
+# Data (reproducible from sources — only track reference files)
+**/data/**/*.csv
+!**/data/**/.gitkeep
+!shared/data/events/events_database.csv
+
+# Results (reproducible from backtests)
+**/results/**/*.csv
+!**/results/**/.gitkeep
+
+# Archive — old project keeps its own .git
+archive/
+
+# OS
+.DS_Store
+Thumbs.db

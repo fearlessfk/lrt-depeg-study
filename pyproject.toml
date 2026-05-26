@@ -1,0 +1,42 @@
+[project]
+name = "fixed-income-study"
+version = "0.1.0"
+description = "PT Hold-to-Maturity Fixed Income Strategy Research Framework"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "requests>=2.31",
+    "pyyaml>=6.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1",
+]
+all = ["fixed-income-study[dev]"]
+
+[tool.setuptools.packages.find]
+where = [""]
+include = []
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests", "research_modules/tests", "shared/tests"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "N", "W"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

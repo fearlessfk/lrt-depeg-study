@@ -23,8 +23,6 @@ env/
 **/results/**/*.csv
 !**/results/**/.gitkeep
 
-# Archive — old project keeps its own .git
-archive/
 
 # OS
 .DS_Store

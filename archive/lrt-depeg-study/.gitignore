@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE / Claude
+.claude/
+
+# Data (reproducible via fetch_data.py)
+quant_backtest/data/*.csv
+!quant_backtest/data/.gitkeep
+
+# Results (reproducible via scripts)
+quant_backtest/results/*.csv
+!quant_backtest/results/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

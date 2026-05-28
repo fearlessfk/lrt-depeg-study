@@ -66,6 +66,32 @@ class PTStrategyConfig:
 
 
 @dataclass
+class MacroRegimeConfig:
+    """Configuration for macro regime detection thresholds.
+
+    Each threshold corresponds to an indicator in macro_regime.py _EVENT_SIGNATURES.
+    Override via YAML to adjust sensitivity per strategy.
+    """
+    vix_change_1d: float = 0.20
+    cross_asset_corr_7d: float = 0.80
+    rate_move_bps_1d: float = 50.0
+    pool_share_max: float = 0.90
+    withdrawal_queue_days: float = 7.0
+    bid_ask_spread_pct: float = 0.02
+    tvl_drop_1d: float = 0.30
+    protocol_paused: float = 0.5
+    tx_volume_anomaly_zscore: float = 5.0
+    lending_health_factor_min: float = 1.1
+    liquidation_volume_ratio: float = 5.0
+    unlock_pct_7d: float = 0.01
+    exchange_inflow_ratio: float = 5.0
+    oracle_staleness_min: float = 30.0
+    bridge_finality_delay_hours: float = 2.0
+    cross_asset_depeg_breadth: float = 2.0
+    arb_failure_count_24h: float = 3.0
+
+
+@dataclass
 class SignalConfig:
     """Configuration for macro / on-chain signal detection.
 

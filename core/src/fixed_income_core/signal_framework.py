@@ -1,14 +1,14 @@
 """Macro signal processing for PT discount strategy.
 
 Combines multiple signals (funding rates, volatility, TVL changes,
-redemption queue length) into a composite entry signal.
+redemption queue length) into a composite entry signal, then applies
+a macro regime gate for higher-order risk filtering.
 
 Patterns derived from:
   - intern_A_outputs/monitoring_signals.md  (7 monitoring signals)
   - quant_backtest/qualitative.py           (qualitative risk assessment)
 """
 
-from dataclasses import dataclass, field
 from typing import Optional
 
 import numpy as np
@@ -16,6 +16,7 @@ import pandas as pd
 
 from fixed_income_shared.logging_setup import setup_logging
 from .config import SignalConfig
+from .macro_regime import MacroRegime, MacroRegimeDetector
 
 log = setup_logging(__name__)
 
@@ -29,10 +30,15 @@ class SignalDetector:
 
     The composite score is the product of all active signals,
     so any single veto (score = -1) blocks entry.
+
+    After signal aggregation, the MacroRegimeDetector applies a
+    higher-order gate: certain regimes (macro_shock, security_incident, etc.)
+    block entry regardless of signal scores.
     """
 
     def __init__(self, config: Optional[SignalConfig] = None):
         self.config = config or SignalConfig()
+        self.macro_detector = MacroRegimeDetector()
 
     def dex_pool_imbalance(self, pt_pool_share: float) -> float:
         """Detect DEX pool imbalance.
@@ -95,3 +101,32 @@ class SignalDetector:
         mean_val = np.mean(non_zero) if non_zero else 0.0
         # Blend: product captures veto, mean captures overall direction
         return float(0.7 * product + 0.3 * mean_val)
+
+    def composite_with_macro(self,
+                             signals: dict[str, float],
+                             macro_indicators: dict[str, float]) -> tuple[float, MacroRegime]:
+        """Evaluate entry signal with macro regime gating.
+
+        Args:
+            signals: micro-level entry signals (pool imbalance, deviation, etc.)
+            macro_indicators: macro-level observables (vix, tvl_drop, etc.)
+
+        Returns:
+            (final_score, regime) where final_score = 0 if macro regime blocks entry,
+            otherwise the standard composite score amplified by regime conditions.
+        """
+        regime = self.macro_detector.evaluate(macro_indicators)
+
+        if not regime.entry_gate_open:
+            log.warning("Entry blocked by macro regime: %s",
+                        [e.value for e in regime.active_events])
+            return 0.0, regime
+
+        base = self.composite_score(signals)
+        amp = self.macro_detector.score_entry_amplifier(regime)
+        final = base * amp
+
+        log.info("Macro gated: base=%.3f amp=%.2f final=%.3f active=%s",
+                 base, amp, final,
+                 [e.value for e in regime.active_events])
+        return float(np.clip(final, -1.0, 1.0)), regime
